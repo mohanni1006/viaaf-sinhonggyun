@@ -108,6 +108,9 @@
 </div><div class="qr"><a href="https://open.kakao.com/o/snnM7f1i" target="_blank" rel="noopener noreferrer" style="display:block"><img alt="신하균 팀장 카카오톡 상담 QR" src="images/22_kakao_qr.png"/></a><p>카카오톡 1:1 상담 QR</p></div><p class="advisor">가격 · 금융 · 계약조건<br/><strong>특별지원팀 팀장 신하균</strong></p><a class="phone" href="tel:01039508060">전화로 방문예약 · 010-3950-8060</a><small>혜택은 사전 예약 방문 고객 대상이며, 제공 조건 및 재고에 따라 달라질 수 있습니다.</small></section></main><nav><a href="tel:01039508060">전화 상담</a><a href="https://open.kakao.com/o/snnM7f1i" target="_blank" rel="noopener noreferrer">채팅 상담</a></nav><script>
 (function() {
   const WORKER_URL = "https://viaaf-sinhonggyun.mohanni1006.workers.dev/";
+  const ADMIN_PHONE_HYPHEN = "010-3950-8060";
+  const ADMIN_PHONE_RAW = "01039508060";
+
   const form = document.getElementById("visitReservationForm");
   const nameInput = document.getElementById("rsvName");
   const phoneInput = document.getElementById("rsvPhone");
@@ -215,8 +218,9 @@
       ]
     };
 
+    const smsTitle = "[영종도 신일 비아프 크레스트 방문예약]";
     const smsText =
-      "[영종도 신일 비아프 크레스트 방문예약]\n" +
+      smsTitle + "\n" +
       "성함: " + name + "\n" +
       "연락처: " + phone + "\n" +
       "희망일시: " + visitDate + " (" + visitTime + ")\n" +
@@ -226,6 +230,15 @@
     const smsPayload = {
       project: "영종도 신일 비아프 크레스트",
       manager: "신하균 팀장",
+      managerPhone: ADMIN_PHONE_HYPHEN,
+      adminPhone: ADMIN_PHONE_HYPHEN,
+      adminPhoneRaw: ADMIN_PHONE_RAW,
+      to: ADMIN_PHONE_RAW,
+      receiver: ADMIN_PHONE_RAW,
+      recipient: ADMIN_PHONE_RAW,
+      customerName: name,
+      customerPhone: phone,
+      customerPhoneRaw: phoneDigits,
       name: name,
       phone: phone,
       visitDate: visitDate,
@@ -233,8 +246,16 @@
       unitType: unitType,
       memo: memo || "없음",
       submittedAt: nowKst,
+      title: smsTitle,
+      body: smsText,
       text: smsText,
-      message: smsText
+      message: smsText,
+      msg: smsText,
+      sms: smsText,
+      content: smsText,
+      value1: name + " (" + phone + ")",
+      value2: visitDate + " " + visitTime + " / " + unitType,
+      value3: smsText
     };
 
     try {
